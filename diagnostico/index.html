@@ -55,14 +55,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 <div class="app" id="app"></div>
 <script>
 (function(){
-var WHATS='5511999683011';
+var WHATS='5511999683011';var SHEET='https://script.google.com/macros/s/AKfycbzZwIO4bczS90uGKazTMuqsZ1H4_PO_YFNFvwio2OJyjdcOfCGzxJ0YandBBQ9-0QpN/exec';var logged=false;
 var CFG={"h1": "Diagnóstico de imagem <em>gratuito</em>", "intro": "Conte um pouco sobre você. A nossa equipe usa as suas respostas para indicar o caminho mais adequado ao seu momento.", "time": "Leva cerca de 2 minutos.", "fin": "Tudo pronto, <em>obrigada</em>.", "wa": "Olá! Vim pelo Instagram e quero fazer o meu diagnóstico de imagem.", "steps": [{"t": "text", "k": "nome", "lab": "Nome", "q": "Como podemos te chamar?", "ph": "Seu nome"}, {"t": "one", "k": "idade", "lab": "Faixa de idade", "q": "Qual é a sua faixa de idade?", "o": ["35 a 44 anos", "45 a 54 anos", "55 a 64 anos", "65 anos ou mais", "Prefiro não informar"], "opt": true}, {"t": "multi", "k": "quero", "lab": "Quero resolver", "max": 2, "q": "O que você mais gostaria de resolver hoje?", "sub": "Escolha até 2 opções.", "o": ["Combinar melhor o que eu já tenho", "Me vestir bem no corpo que tenho hoje", "Atualizar minha imagem para uma nova fase", "Me apresentar melhor no trabalho ou no meu negócio", "Descobrir as cores que me favorecem", "Escolher o look de um evento ou de uma viagem"]}, {"t": "one", "k": "data", "lab": "Evento ou data importante", "q": "Existe algum evento, viagem ou data importante chegando?", "o": ["Sim, nas próximas semanas", "Sim, mais adiante", "Não por enquanto"]}, {"t": "one", "k": "cons", "lab": "Já fez consultoria de imagem", "q": "Você já fez consultoria de imagem antes?", "o": ["Nunca fiz", "Já fiz uma vez", "Já fiz mais de uma vez"]}, {"t": "one", "k": "pref", "lab": "Prefere", "q": "Como você prefere ser orientada?", "o": ["Ideias para aplicar sozinha", "Orientação personalizada", "Ainda não sei"]}, {"t": "text", "k": "cidade", "lab": "Cidade", "q": "Em qual cidade você mora?", "ph": "Cidade e estado", "opt": true}, {"t": "area", "k": "obs", "lab": "Observação", "q": "Quer contar mais alguma coisa?", "sub": "Opcional. Fique à vontade.", "ph": "Escreva aqui", "opt": true}]};
 var src=(new URLSearchParams(location.search).get('src'))||'bio';
 var A={},i=-1,app=document.getElementById('app');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function head(){return '<div class="brand">LUCIANA ROSSETTO</div>'}
 function intro(){
- app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p><button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><div class="foot">@lucianarossetto_</div>';
+ app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p><button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('go').onclick=function(){i=0;step()};
 }
 function step(){
@@ -91,6 +91,7 @@ function final(){
  var rows='',lines=[CFG.wa];
  CFG.steps.forEach(function(s){var v=val(s);if(v){rows+='<tr><td>'+s.lab+'</td><td>'+esc(v)+'</td></tr>';lines.push(s.lab+': '+v)}});
  lines.push('');lines.push('Origem: '+src);
+ if(!logged){logged=true;try{var d={};CFG.steps.forEach(function(s){d[s.lab]=val(s)});var b=new URLSearchParams();b.set('form',(location.pathname.split('/').filter(Boolean).pop()||'formulario'));b.set('origem',src);b.set('dados',JSON.stringify(d));fetch(SHEET,{method:'POST',mode:'no-cors',body:b})}catch(e){}}
  var url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(lines.join('\n'));
  app.innerHTML=head()+'<div class="prog"><i style="width:100%"></i></div><h2 class="q">'+CFG.fin+'</h2><div class="rule"></div><div class="card"><table class="sum">'+rows+'</table></div><a class="btn" href="'+url+'" id="send">Enviar para a equipe no WhatsApp</a><button class="btn alt" id="bk2">Revisar respostas</button><p class="small" style="text-align:center">Ao tocar, abrimos o WhatsApp com as suas respostas já escritas. É só enviar a mensagem.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('bk2').onclick=function(){i=CFG.steps.length-1;step()};

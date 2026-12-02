@@ -55,14 +55,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 <div class="app" id="app"></div>
 <script>
 (function(){
-var WHATS='5511999683011';
+var WHATS='5511999683011';var SHEET='https://script.google.com/macros/s/AKfycbzZwIO4bczS90uGKazTMuqsZ1H4_PO_YFNFvwio2OJyjdcOfCGzxJ0YandBBQ9-0QpN/exec';var logged=false;
 var CFG={"h1": "Imagem para <em>empresas e lojas</em>", "intro": "Conte sobre o seu negócio e o que você procura. A nossa equipe retorna pelo WhatsApp para entender o projeto.", "time": "Leva cerca de 2 minutos.", "fin": "Recebido com <em>carinho</em>.", "wa": "Olá! Vim pelo Instagram e gostaria de falar sobre um projeto para empresa ou loja.", "steps": [{"t": "text", "k": "nome", "lab": "Nome", "q": "Qual é o seu nome?", "ph": "Seu nome"}, {"t": "text", "k": "empresa", "lab": "Empresa ou loja", "q": "Qual é o nome da empresa ou da loja?", "ph": "Nome do negócio"}, {"t": "text", "k": "cargo", "lab": "Função", "q": "Qual é a sua função?", "ph": "Ex.: proprietária, gerente, RH", "opt": true}, {"t": "multi", "k": "ajuda", "lab": "Interesse", "max": 3, "q": "Como podemos ajudar?", "sub": "Escolha até 3 opções.", "o": ["Imagem corporativa e manual de vestimenta", "Equipe de vendas e lojistas", "Palestra ou workshop", "Parceria e divulgação", "Outro assunto"]}, {"t": "one", "k": "equipe", "lab": "Tamanho da equipe", "q": "Quantas pessoas fazem parte da equipe?", "o": ["Até 5 pessoas", "De 6 a 20 pessoas", "De 21 a 100 pessoas", "Mais de 100 pessoas", "Não se aplica"]}, {"t": "text", "k": "cidade", "lab": "Cidade", "q": "Em qual cidade fica o negócio?", "ph": "Cidade e estado", "opt": true}, {"t": "area", "k": "obs", "lab": "Objetivo", "q": "Qual é o objetivo do projeto?", "sub": "Conte em poucas palavras.", "ph": "Escreva aqui", "opt": true}]};
 var src=(new URLSearchParams(location.search).get('src'))||'bio';
 var A={},i=-1,app=document.getElementById('app');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function head(){return '<div class="brand">LUCIANA ROSSETTO</div>'}
 function intro(){
- app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p><button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><div class="foot">@lucianarossetto_</div>';
+ app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p><button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('go').onclick=function(){i=0;step()};
 }
 function step(){
@@ -91,6 +91,7 @@ function final(){
  var rows='',lines=[CFG.wa];
  CFG.steps.forEach(function(s){var v=val(s);if(v){rows+='<tr><td>'+s.lab+'</td><td>'+esc(v)+'</td></tr>';lines.push(s.lab+': '+v)}});
  lines.push('');lines.push('Origem: '+src);
+ if(!logged){logged=true;try{var d={};CFG.steps.forEach(function(s){d[s.lab]=val(s)});var b=new URLSearchParams();b.set('form',(location.pathname.split('/').filter(Boolean).pop()||'formulario'));b.set('origem',src);b.set('dados',JSON.stringify(d));fetch(SHEET,{method:'POST',mode:'no-cors',body:b})}catch(e){}}
  var url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(lines.join('\n'));
  app.innerHTML=head()+'<div class="prog"><i style="width:100%"></i></div><h2 class="q">'+CFG.fin+'</h2><div class="rule"></div><div class="card"><table class="sum">'+rows+'</table></div><a class="btn" href="'+url+'" id="send">Enviar para a equipe no WhatsApp</a><button class="btn alt" id="bk2">Revisar respostas</button><p class="small" style="text-align:center">Ao tocar, abrimos o WhatsApp com as suas respostas já escritas. É só enviar a mensagem.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('bk2').onclick=function(){i=CFG.steps.length-1;step()};
