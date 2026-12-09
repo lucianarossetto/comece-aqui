@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnóstico de imagem gratuito | Luciana Rossetto</title>
-<meta name="description" content="Responda algumas perguntas e receba a orientação da equipe de Luciana Rossetto.">
-<meta property="og:title" content="Diagnóstico de imagem gratuito | Luciana Rossetto">
-<meta property="og:description" content="Responda algumas perguntas e receba a orientação da equipe de Luciana Rossetto.">
+<title>Ficha de imagem | Luciana Rossetto</title>
+<meta name="description" content="Responda algumas perguntas e a equipe da Luciana Rossetto indica o atendimento que combina com o seu momento.">
+<meta property="og:title" content="Ficha de imagem | Luciana Rossetto">
+<meta property="og:description" content="Responda algumas perguntas e a equipe da Luciana Rossetto indica o atendimento que combina com o seu momento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ p{line-height:1.55;font-size:16px}
 .rule{width:60px;height:2px;background:var(--dour);margin:20px 0}
 .center{text-align:center}.center .rule{margin:20px auto}
 label.l{display:block;font-weight:600;font-size:14px;margin:18px 0 6px;color:var(--vinho)}
-input[type=text],textarea{width:100%;padding:14px;border:1.5px solid #d9c9bb;border-radius:12px;font-size:17px;background:#fff;font-family:inherit;color:var(--graf)}
+input[type=text],input[type=tel],textarea{width:100%;padding:14px;border:1.5px solid #d9c9bb;border-radius:12px;font-size:17px;background:#fff;font-family:inherit;color:var(--graf)}
 textarea{min-height:110px;resize:vertical;line-height:1.45}
 input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:16px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;background:var(--vinho);color:#fff;margin-top:20px;letter-spacing:.3px}
@@ -48,6 +48,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 .foot{text-align:center;font-size:12px;color:#8a7a7f;margin-top:30px;letter-spacing:.5px}
 .sum{width:100%;border-collapse:collapse;margin-top:10px}
 .sum td{padding:9px 4px;border-bottom:1px solid #eee2d6;font-size:14.5px;vertical-align:top}.sum td:first-child{color:#6b5a60;width:42%}.sum td:last-child{font-weight:600;color:var(--vinho)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45;color:#5a4a4f;cursor:pointer}.chk input{margin-top:3px;width:20px;height:20px;accent-color:var(--vinho);flex:none}.how{margin:6px 0 0 18px;font-size:15px;line-height:1.5;color:#5a4a4f}.how li{margin-top:8px}
 </style>
 </head>
 <body>
@@ -56,27 +57,49 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 <script>
 (function(){
 var WHATS='5511999683011';var SHEET='https://script.google.com/macros/s/AKfycbzZwIO4bczS90uGKazTMuqsZ1H4_PO_YFNFvwio2OJyjdcOfCGzxJ0YandBBQ9-0QpN/exec';var logged=false;
-var CFG={"h1": "Diagnóstico de imagem <em>gratuito</em>", "intro": "Conte um pouco sobre você. A nossa equipe usa as suas respostas para indicar o caminho mais adequado ao seu momento.", "time": "Leva cerca de 2 minutos.", "fin": "Tudo pronto, <em>obrigada</em>.", "wa": "Olá! Vim pelo Instagram e quero fazer o meu diagnóstico de imagem.", "steps": [{"t": "text", "k": "nome", "lab": "Nome", "q": "Como podemos te chamar?", "ph": "Seu nome"}, {"t": "one", "k": "idade", "lab": "Faixa de idade", "q": "Qual é a sua faixa de idade?", "o": ["35 a 44 anos", "45 a 54 anos", "55 a 64 anos", "65 anos ou mais", "Prefiro não informar"], "opt": true}, {"t": "multi", "k": "quero", "lab": "Quero resolver", "max": 2, "q": "O que você mais gostaria de resolver hoje?", "sub": "Escolha até 2 opções.", "o": ["Combinar melhor o que eu já tenho", "Me vestir bem no corpo que tenho hoje", "Atualizar minha imagem para uma nova fase", "Me apresentar melhor no trabalho ou no meu negócio", "Descobrir as cores que me favorecem", "Escolher o look de um evento ou de uma viagem"]}, {"t": "one", "k": "data", "lab": "Evento ou data importante", "q": "Existe algum evento, viagem ou data importante chegando?", "o": ["Sim, nas próximas semanas", "Sim, mais adiante", "Não por enquanto"]}, {"t": "one", "k": "cons", "lab": "Já fez consultoria de imagem", "q": "Você já fez consultoria de imagem antes?", "o": ["Nunca fiz", "Já fiz uma vez", "Já fiz mais de uma vez"]}, {"t": "one", "k": "pref", "lab": "Prefere", "q": "Como você prefere ser orientada?", "o": ["Ideias para aplicar sozinha", "Orientação personalizada", "Ainda não sei"]}, {"t": "text", "k": "cidade", "lab": "Cidade", "q": "Em qual cidade você mora?", "ph": "Cidade e estado", "opt": true}, {"t": "area", "k": "obs", "lab": "Observação", "q": "Quer contar mais alguma coisa?", "sub": "Opcional. Fique à vontade.", "ph": "Escreva aqui", "opt": true}]};
+var CFG={"h1": "Sua imagem precisa acompanhar quem você é <em>hoje</em>", "intro": "Você tem roupa, mas nem sempre sabe o que vestir? Esta ficha é o primeiro passo do atendimento da equipe da Luciana Rossetto. Com as suas respostas, indicamos qual atendimento individual combina com o seu momento, a sua rotina e o que você quer comunicar.", "time": "Leva cerca de 2 minutos.", "fin": "Tudo pronto, <em>obrigada</em>.", "wa": "Olá! Preenchi a ficha de imagem e quero conhecer o atendimento indicado para mim.", "steps": [{"t": "text", "k": "nome", "lab": "Nome", "q": "Como podemos te chamar?", "ph": "Seu nome"}, {"t": "one", "k": "idade", "lab": "Faixa de idade", "q": "Qual é a sua faixa de idade?", "o": ["35 a 44 anos", "45 a 54 anos", "55 a 64 anos", "65 anos ou mais", "Prefiro não informar"], "opt": true}, {"t": "multi", "k": "quero", "lab": "Quero resolver", "max": 2, "q": "O que você mais gostaria de resolver hoje?", "sub": "Escolha até 2 opções.", "o": ["Combinar melhor o que eu já tenho", "Me vestir bem no corpo que tenho hoje", "Atualizar minha imagem para uma nova fase", "Me apresentar melhor no trabalho ou no meu negócio", "Descobrir as cores que me favorecem", "Escolher o look de um evento ou de uma viagem"]}, {"t": "one", "k": "data", "lab": "Evento ou data importante", "q": "Existe algum evento, viagem ou data importante chegando?", "o": ["Sim, nas próximas semanas", "Sim, mais adiante", "Não por enquanto"]}, {"t": "one", "k": "cons", "lab": "Já fez consultoria de imagem", "q": "Você já fez consultoria de imagem antes?", "o": ["Nunca fiz", "Já fiz uma vez", "Já fiz mais de uma vez"]}, {"t": "one", "k": "pref", "lab": "Prefere", "q": "Como você prefere ser orientada?", "o": ["Ideias para aplicar sozinha", "Orientação personalizada", "Ainda não sei"]}, {"t": "text", "k": "cidade", "lab": "Cidade", "q": "Em qual cidade você mora?", "ph": "Cidade e estado", "opt": true}, {"t": "area", "k": "obs", "lab": "Observação", "q": "Quer contar mais alguma coisa?", "sub": "Opcional. Fique à vontade.", "ph": "Escreva aqui", "opt": true}, {"t": "tel", "k": "whats", "lab": "WhatsApp", "q": "Qual é o seu WhatsApp?", "sub": "É por ele que a equipe da Luciana Rossetto vai falar com você. Informe com DDD. Se o número for de outro país, comece com + e o código do país.", "ph": "(11) 90000-0000"}], "howt": "Como funciona", "how": ["Você responde em cerca de 2 minutos.", "A equipe lê o seu momento e indica o atendimento que combina com você.", "Você conhece as entregas e o investimento e decide se faz sentido agora."], "note": "As consultorias de imagem são atendimentos individuais, com método e acompanhamento da equipe. São serviços pagos.", "next": "A equipe da Luciana Rossetto vai falar com você pelo WhatsApp que você informou. Na conversa, ela apresenta as entregas e o investimento do atendimento indicado. Se quiser adiantar, toque no botão abaixo.", "mirror": {"key": "quero", "m": {"Combinar melhor o que eu já tenho": "Você já tem peças. O que falta é o critério que faz elas conversarem entre si. É isso que chamamos de armário intencional.", "Me vestir bem no corpo que tenho hoje": "O seu corpo de hoje merece ser vestido com cuidado e conforto, sem esperar mudar nada. O ponto de partida é conhecer proporções e caimento.", "Atualizar minha imagem para uma nova fase": "Quando a vida muda e a imagem fica para trás, o espelho deixa de contar a sua história. Dá para reconhecer quem você é hoje e traduzir isso nas roupas.", "Me apresentar melhor no trabalho ou no meu negócio": "A sua competência já existe. A imagem pode comunicar, com mais intenção, o que você já entrega.", "Descobrir as cores que me favorecem": "Em vez de testar cores no escuro, dá para ter uma cartela pensada para as suas características, para usar em roupas, acessórios, maquiagem e cabelo.", "Escolher o look de um evento ou de uma viagem": "Com data marcada, o melhor é planejar antes de comprar. Assim a roupa serve à ocasião e ao que você quer transmitir."}}, "int": ["quero"]};
 var src=(new URLSearchParams(location.search).get('src'))||'bio';
 var A={},i=-1,app=document.getElementById('app');
+var CONSENT="Autorizo a equipe da Luciana Rossetto a falar comigo pelo WhatsApp sobre o que informei neste formulário. Posso pedir para parar quando quiser.";
+function on(s){return !s.when||A[s.when.k]===s.when.v}
+function S(){return CFG.steps.filter(on)}
+function fone(v){v=String(v||'').trim();var d=v.replace(/\D/g,'');var plus=v.charAt(0)=='+';if(!plus&&d.substr(0,2)=='00'){plus=true;d=d.substr(2)}
+ if(plus){return d.length>=8&&d.length<=15&&d.charAt(0)!='0'?'+'+d:''}
+ if(d.charAt(0)=='0')return '';
+ if(d.length==10||d.length==11)return '+55'+d;
+ if((d.length==12||d.length==13)&&d.substr(0,2)=='55')return '+'+d;
+ return ''}
+function telHtml(s){return '<input type="tel" inputmode="tel" id="f" autocomplete="tel" value="'+esc(A[s.k]||'')+'" placeholder="'+(s.ph||'')+'"><label class="chk"><input type="checkbox" id="ck"'+(A.ok?' checked':'')+'><span>'+CONSENT+'</span></label>'}
+function telWire(s,m){var f=document.getElementById('f'),ck=document.getElementById('ck'),nx=document.getElementById('nx');f.focus();
+ function go(){var p=fone(f.value);if(!p){m.textContent='Informe um WhatsApp válido, com DDD. Se o número for de outro país, comece com + e o código do país.';return}
+  if(!ck.checked){m.textContent='Marque a autorização para continuar.';return}
+  A[s.k]=p;A.ok=new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});i++;step()}
+ nx.onclick=go;f.onkeydown=function(e){if(e.key=='Enter'){e.preventDefault();go()}}}
+function howHtml(){var h='';if(CFG.how){h+='<div class="card"><span class="tag">'+(CFG.howt||'COMO FUNCIONA').toUpperCase()+'</span><ul class="how">'+CFG.how.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}if(CFG.note)h+='<p class="small">'+CFG.note+'</p>';return h}
+function mirrorHtml(){if(!CFG.mirror)return '';var a=A[CFG.mirror.key]||[];var t=a.map(function(o){return CFG.mirror.m[o]}).filter(Boolean);if(!t.length)return '';return '<div class="card hi"><span class="tag">O QUE AS SUAS RESPOSTAS MOSTRAM</span>'+t.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'}
+function post(form,d){var b=new URLSearchParams();b.set('form',form);b.set('origem',src);b.set('dados',JSON.stringify(d));fetch(SHEET,{method:'POST',mode:'no-cors',body:b})}
+function sendAll(){var form=(location.pathname.split('/').filter(Boolean).pop()||'formulario');
+ try{var d={};CFG.steps.forEach(function(s){if(s.t!='tel')d[s.lab]=on(s)?val(s):''});post(form,d)}catch(e){}
+ try{var tel=CFG.steps.filter(function(s){return s.t=='tel'})[0];if(tel){var c={};c['Formulário']=form;c['Nome']=A.nome||'';c['WhatsApp']=A[tel.k]||'';c['Consentimento']='Sim, '+(A.ok||'');c['Interesse']=S().filter(function(s){return (CFG.int||[]).indexOf(s.k)>=0}).map(val).filter(Boolean).join(' | ');c['Cidade']=A.cidade||'';post('contatos',c)}}catch(e){}}
+
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function head(){return '<div class="brand">LUCIANA ROSSETTO</div>'}
 function intro(){
- app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p><button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><div class="foot">@lucianarossetto_</div>';
+ app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p>'+howHtml()+'<button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('go').onclick=function(){i=0;step()};
 }
 function step(){
- if(i>=CFG.steps.length){return final()}
- var s=CFG.steps[i],pct=Math.round(i/CFG.steps.length*100);
- var h=head()+'<div class="top"><button class="back" id="bk">&larr; Voltar</button><span>'+(i+1)+' de '+CFG.steps.length+'</span></div><div class="prog"><i style="width:'+pct+'%"></i></div><h2 class="q">'+s.q+'</h2>'+(s.sub?'<p class="small" style="margin-top:4px">'+s.sub+'</p>':'');
+ if(i>=S().length){return final()}
+ var s=S()[i],pct=Math.round(i/S().length*100);
+ var h=head()+'<div class="top"><button class="back" id="bk">&larr; Voltar</button><span>'+(i+1)+' de '+S().length+'</span></div><div class="prog"><i style="width:'+pct+'%"></i></div><h2 class="q">'+s.q+'</h2>'+(s.sub?'<p class="small" style="margin-top:4px">'+s.sub+'</p>':'');
  if(s.t=='text'){h+='<input type="text" id="f" autocomplete="off" value="'+esc(A[s.k]||'')+'" placeholder="'+(s.ph||'')+'">'}
- else if(s.t=='area'){h+='<textarea id="f" placeholder="'+(s.ph||'')+'">'+esc(A[s.k]||'')+'</textarea>'}
+ else if(s.t=='tel'){h+=telHtml(s)} else if(s.t=='area'){h+='<textarea id="f" placeholder="'+(s.ph||'')+'">'+esc(A[s.k]||'')+'</textarea>'}
  else{h+='<div class="opts">'+s.o.map(function(o,n){var sel=s.t=='multi'?((A[s.k]||[]).indexOf(o)>=0):(A[s.k]===o);return '<button class="opt'+(sel?' sel':'')+'" data-n="'+n+'">'+o+'</button>'}).join('')+'</div>'}
  h+='<div class="msg" id="m"></div><button class="btn" id="nx">Continuar</button>'+(s.opt?'<button class="btn alt" id="sk">Pular</button>':'');
  app.innerHTML=h;
  document.getElementById('bk').onclick=function(){if(i==0){intro()}else{i--;step()}};
  var m=document.getElementById('m');
- if(s.t=='text'||s.t=='area'){var f=document.getElementById('f');f.focus();
+ if(s.t=='tel'){telWire(s,m)}else if(s.t=='text'||s.t=='area'){var f=document.getElementById('f');f.focus();
   f.onkeydown=function(e){if(e.key=='Enter'&&s.t=='text'){e.preventDefault();document.getElementById('nx').click()}};
   document.getElementById('nx').onclick=function(){var v=f.value.trim();if(!v&&!s.opt){m.textContent='Preencha para continuar.';return}A[s.k]=v;i++;step()}}
  else{
@@ -89,12 +112,12 @@ function step(){
 function val(s){var v=A[s.k];if(Array.isArray(v))return v.join('; ');return v||''}
 function final(){
  var rows='',lines=[CFG.wa];
- CFG.steps.forEach(function(s){var v=val(s);if(v){rows+='<tr><td>'+s.lab+'</td><td>'+esc(v)+'</td></tr>';lines.push(s.lab+': '+v)}});
+ S().forEach(function(s){var v=val(s);if(v){rows+='<tr><td>'+s.lab+'</td><td>'+esc(v)+'</td></tr>';if(s.t!='tel')lines.push(s.lab+': '+v)}});
  lines.push('');lines.push('Origem: '+src);
- if(!logged){logged=true;try{var d={};CFG.steps.forEach(function(s){d[s.lab]=val(s)});var b=new URLSearchParams();b.set('form',(location.pathname.split('/').filter(Boolean).pop()||'formulario'));b.set('origem',src);b.set('dados',JSON.stringify(d));fetch(SHEET,{method:'POST',mode:'no-cors',body:b})}catch(e){}}
+ if(!logged){logged=true;sendAll()}
  var url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(lines.join('\n'));
- app.innerHTML=head()+'<div class="prog"><i style="width:100%"></i></div><h2 class="q">'+CFG.fin+'</h2><div class="rule"></div><div class="card"><table class="sum">'+rows+'</table></div><a class="btn" href="'+url+'" id="send">Enviar para a equipe no WhatsApp</a><button class="btn alt" id="bk2">Revisar respostas</button><p class="small" style="text-align:center">Ao tocar, abrimos o WhatsApp com as suas respostas já escritas. É só enviar a mensagem.</p><div class="foot">@lucianarossetto_</div>';
- document.getElementById('bk2').onclick=function(){i=CFG.steps.length-1;step()};
+ app.innerHTML=head()+'<div class="prog"><i style="width:100%"></i></div><h2 class="q">'+CFG.fin+'</h2><div class="rule"></div><div class="card"><table class="sum">'+rows+'</table></div>'+mirrorHtml()+'<p class="small">'+(CFG.next||'A equipe da Luciana Rossetto vai falar com você pelo WhatsApp que você informou. Se quiser adiantar, toque no botão abaixo.')+'</p><a class="btn" href="'+url+'" id="send">Começar a conversa agora</a><button class="btn alt" id="bk2">Revisar respostas</button><p class="small" style="text-align:center">Ao tocar, abrimos o WhatsApp com as suas respostas já escritas. É só enviar a mensagem.</p><div class="foot">@lucianarossetto_</div>';
+ document.getElementById('bk2').onclick=function(){i=S().length-1;step()};
 }
 intro();
 })();
