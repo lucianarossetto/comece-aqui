@@ -50,6 +50,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 .sum td{padding:9px 4px;border-bottom:1px solid #eee2d6;font-size:14.5px;vertical-align:top}.sum td:first-child{color:#6b5a60;width:42%}.sum td:last-child{font-weight:600;color:var(--vinho)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45;color:#5a4a4f;cursor:pointer}.chk input{margin-top:3px;width:20px;height:20px;accent-color:var(--vinho);flex:none}.how{margin:6px 0 0 18px;font-size:15px;line-height:1.5;color:#5a4a4f}.how li{margin-top:8px}
 </style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1229032202710690');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Coloração Pessoal',value:397,currency:'BRL'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||!a.href)return;if(a.href.indexOf('pay.kiwify')>=0)fbq('track','InitiateCheckout');else if(a.href.indexOf('wa.me')>=0)fbq('track','Contact');},true);</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1229032202710690&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -85,7 +90,7 @@ function sendAll(){var form=(location.pathname.split('/').filter(Boolean).pop()|
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function head(){return '<div class="brand">LUCIANA ROSSETTO</div>'}
 function intro(){
- app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p>'+howHtml()+'<button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><div class="foot">@lucianarossetto_</div>';
+ app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p>'+howHtml()+'<button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><p class="small" style="text-align:center;font-size:11px;color:#9a8a8f">Este site usa cookies de medição da Meta para entender as visitas e melhorar os anúncios.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('go').onclick=function(){i=0;step()};
 }
 function step(){

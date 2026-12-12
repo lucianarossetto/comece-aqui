@@ -49,6 +49,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 .sum{width:100%;border-collapse:collapse;margin-top:10px}
 .sum td{padding:9px 4px;border-bottom:1px solid #eee2d6;font-size:14.5px;vertical-align:top}.sum td:first-child{color:#6b5a60;width:42%}.sum td:last-child{font-weight:600;color:var(--vinho)}
 </style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1229032202710690');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||!a.href)return;if(a.href.indexOf('pay.kiwify')>=0)fbq('track','InitiateCheckout');else if(a.href.indexOf('wa.me')>=0)fbq('track','Contact');},true);</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1229032202710690&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <div class="app center">
@@ -101,7 +106,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 <p>Imagem corporativa, equipes de vendas, palestras e propostas de parceria.</p>
 <a class="btn alt" data-go="empresas/">Falar com a equipe</a>
 </div>
-<div class="foot">@lucianarossetto_</div>
+<p class="small" style="text-align:center;font-size:11px;color:#9a8a8f">Este site usa cookies de medição da Meta para entender as visitas e melhorar os anúncios.</p><div class="foot">@lucianarossetto_</div>
 </div>
 <script>
 (function(){var s=new URLSearchParams(location.search).get('src')||'';
