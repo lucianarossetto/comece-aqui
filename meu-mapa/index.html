@@ -300,7 +300,7 @@ async function abrir(f){let b;for(let i=0;;i++){try{const r=await fetch(f+".bin"
 async function entrar(c){c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,"");const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]);
  CH=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",iterations:ITER,salt:Uint8Array.from(SAL.match(/../g),x=>parseInt(x,16))},m,{name:"AES-GCM",length:256},false,["decrypt"]);
  await abrir("ok");try{localStorage.setItem(CA,c)}catch(e){}$("acesso").remove();start({})}
-(async()=>{$("quiz").style.display="none";let c=decodeURIComponent(location.hash.slice(1));if(c)history.replaceState(null,"",location.pathname);if(!c)try{c=localStorage.getItem(CA)||""}catch(e){}
+(async()=>{$("quiz").style.display="none";let c=(decodeURIComponent(location.hash).match(/[A-Z0-9]{5}-[A-Z0-9]{5}-[A-Z0-9]{5}/i)||[""])[0];if(c)history.replaceState(null,"",location.pathname);if(!c)try{c=localStorage.getItem(CA)||""}catch(e){}
  const f=$("acesso");if(c){$("amsg").textContent="Abrindo o seu Mapa...";try{$("quiz").style.display="";await entrar(c);return}catch(e){$("quiz").style.display="none";$("amsg").textContent=""}}
  f.onsubmit=async e=>{e.preventDefault();$("abtn").disabled=true;$("amsg").textContent="Conferindo...";try{$("quiz").style.display="";await entrar($("acod").value)}catch(x){$("quiz").style.display="none";$("abtn").disabled=false;$("amsg").textContent="Código não reconhecido. Confira e tente de novo, ou fale com a equipe no WhatsApp (11) 99968-3011."}}})();
 }
