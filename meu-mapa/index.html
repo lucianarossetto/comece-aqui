@@ -296,7 +296,7 @@ function start(d){
  if(S.done)show();else draw();
 }
 const SAL="914fa3e7fb90f969f50b8529b58b21f8",ITER=600000,CA="mapa_silhueta_acesso";let CH=null;
-async function abrir(f){const r=await fetch(f+".bin");if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12),additionalData:new TextEncoder().encode(f)},CH,b.slice(12))}
+async function abrir(f){let b;for(let i=0;;i++){try{const r=await fetch(f+".bin");if(!r.ok)throw 0;b=new Uint8Array(await r.arrayBuffer());break}catch(e){if(i>3)throw e;await new Promise(s=>setTimeout(s,800*(i+1)))}}return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12),additionalData:new TextEncoder().encode(f)},CH,b.slice(12))}
 async function entrar(c){c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,"");const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]);
  CH=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",iterations:ITER,salt:Uint8Array.from(SAL.match(/../g),x=>parseInt(x,16))},m,{name:"AES-GCM",length:256},false,["decrypt"]);
  await abrir("ok");try{localStorage.setItem(CA,c)}catch(e){}$("acesso").remove();start({})}
