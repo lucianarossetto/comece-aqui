@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Mapa da Silhueta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e8,#1b1214);--card:light-dark(#fffdf9,#26191c);--ink:light-dark(#2a1a1d,#f3e9dc);--soft:light-dark(#6d5a5c,#c9b8ad);--wine:#6b1e2e;--wine2:light-dark(#6b1e2e,#c77d8b);--gold:#b8924a;--line:light-dark(#e6d9c6,#3d2a2e);--ok:light-dark(#2f6b4a,#8cc9a5);--no:light-dark(#9b2335,#e59aa6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;font-weight:600}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wine);color:#f7f1e8;padding:34px 0 30px}
+header h1{font-size:clamp(40px,8vw,58px)}
+header p{margin:12px 0 0;max-width:60ch;color:#ead9c4}
+.sig{color:var(--gold);font-size:15px;margin-bottom:8px}
+.ai{font-size:13px;color:#d9c2a6;margin-top:14px}
+</style>
+<header><div class="wrap">
+<div class="sig">Método Luciana Rossetto · imagem sob medida</div>
+<h1>Mapa da Silhueta</h1>
+<p>Descubra a sua estrutura corporal na leitura horizontal e na vertical. Em poucos minutos você recebe o seu resultado, o cálculo que levou até ele e 30 escolhas que valorizam a sua silhueta, cada uma comparada com o que a desfavorece.</p>
+<div class="ai">Fotos ilustrativas geradas por inteligência artificial.</div>
+</div></header>
+
+<style>
+#quiz{padding:28px 0 40px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.cnt{font-size:14px;color:var(--soft);margin-bottom:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step h2{font-size:clamp(28px,5vw,38px);margin-bottom:8px}
+.step .hint{color:var(--soft);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;min-height:52px}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--wine2);background:color-mix(in srgb,var(--wine2) 10%,transparent)}
+.opt small{display:block;color:var(--soft);font-size:14px}
+.meas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:6px}
+.m{border:1px solid var(--line);border-radius:10px;padding:12px}
+.m b{display:block}
+.m p{margin:4px 0 8px;font-size:14px;color:var(--soft)}
+.m input{width:100%;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--wine);color:#f7f1e8;border:0;border-radius:999px;padding:12px 24px;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.demo{background:none;border:0;color:var(--wine2);text-decoration:underline;padding:8px 0;min-height:44px}
+</style>
+<form id="acesso" class="wrap" style="padding:28px 0 60px"><div class="step"><h2>Acesse o seu Mapa</h2><p class="hint">Digite o código que você recebeu na Kiwify depois da compra.</p><label for="acod"><b>Código de acesso</b></label><input id="acod" required autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX-XXXXX" style="display:block;width:100%;max-width:340px;font-size:18px;padding:12px;margin:8px 0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><button class="btn" id="abtn">Abrir o meu Mapa</button><p id="amsg" role="status" style="margin:12px 0 0"></p></div></form>
+<section id="quiz"><div class="wrap">
+<div class="bar"><i id="prog"></i></div>
+<div class="cnt" id="cnt"></div>
+<div class="step" id="stepBox"></div>
+<div class="nav"><button class="btn ghost" id="back">Voltar</button><button class="btn" id="next">Continuar</button></div>
+</div></section>
+
+<style>
+#result{display:none;padding:0 0 50px}
+.res{background:var(--wine);color:#f7f1e8;padding:30px 0}
+.res .k{color:var(--gold);font-size:15px}
+.res h2{font-size:clamp(40px,8vw,58px);margin:6px 0 10px}
+.res p{max-width:62ch;margin:0 0 10px;color:#ead9c4}
+.res .obj{background:rgba(255,255,255,.08);border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px;color:#f7f1e8}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:16px}
+.ax{border:1px solid rgba(184,146,74,.6);border-radius:10px;padding:10px 14px}
+.ax small{display:block;color:var(--gold);font-size:13px}
+.ax b{font:600 24px/1.1 "Cormorant Garamond",Georgia,serif}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+.calc h3{font-size:28px;margin-bottom:10px}
+.calc h4{margin:14px 0 6px;font-size:15px;color:var(--wine2)}
+.calc ul{margin:0;padding-left:18px}
+.calc li{margin:3px 0}
+.row{display:grid;grid-template-columns:9.5em 1fr 2.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.row .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--gold)}
+.row.top .t i{background:var(--wine2)}
+.row.top{font-weight:600}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;position:sticky;top:0;background:var(--bg);z-index:2;align-items:center}
+.tabs em{flex:none;font-style:normal;font-size:13px;color:var(--soft);padding-left:6px}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px}
+.tab.mine{border-color:var(--gold)}
+.tab.on{background:var(--wine);color:#f7f1e8;border-color:var(--wine)}
+.ghead{padding:16px 0 6px}
+.ghead small{color:var(--gold);font-size:14px}
+.ghead h3{font-size:clamp(30px,5vw,40px)}
+.ghead p{color:var(--soft);margin:6px 0 0;max-width:64ch}
+.pdf{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}.pdf .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:48px}.pdf span{flex:1 1 280px;color:var(--soft);font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px;margin-top:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tip h4{margin:0;font:600 23px/1.1 "Cormorant Garamond",Georgia,serif}
+.tip h4 span{display:block;font:500 13px Jost,sans-serif;color:var(--gold);margin-bottom:2px}
+.ph{position:relative;border-radius:10px;overflow:hidden;background:light-dark(#efe5d6,#2f2023);display:grid}
+.ph:has(.empty){aspect-ratio:4/3}
+.ph img{width:100%;height:auto;display:block}
+.ph .lbl{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none}
+.ph .lbl b{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff}
+.lbl .y{background:#2f6b4a}.lbl .n{background:#9b2335}
+.hd{font-size:14px;color:var(--wine2);margin-top:-4px}
+.empty{place-self:center;text-align:center;padding:16px;color:var(--soft);font-size:14px}
+.empty strong{display:block;font:600 19px "Cormorant Garamond",Georgia,serif;color:var(--ink);margin-bottom:4px}
+.copy{margin-top:10px;background:transparent;border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{border-radius:10px;padding:10px 12px;font-size:15px}
+.cmp .y{background:color-mix(in srgb,var(--ok) 10%,transparent);border-top:3px solid var(--ok)}
+.cmp .n{background:color-mix(in srgb,var(--no) 9%,transparent);border-top:3px solid var(--no)}
+.cmp b{display:block;font-size:13px;margin-bottom:2px}
+.cmp .y b{color:var(--ok)}.cmp .n b{color:var(--no)}
+.cmp em{display:block;font-style:normal;color:var(--soft);font-size:14px;margin-top:6px}
+@media(max-width:420px){.cmp{grid-template-columns:1fr}.row{grid-template-columns:7.5em 1fr 2.2em}}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cta{background:var(--wine);color:#f7f1e8;border-radius:16px;padding:26px 22px;margin-top:34px}
+.cta h3{font-size:clamp(30px,5vw,40px)}
+.cta p{color:#ead9c4;max-width:62ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cta .btn{background:var(--gold);color:#2a1a1d;text-decoration:none;display:inline-flex;align-items:center;font-weight:500}
+.cta .btn.ghost2{background:transparent;color:#f7f1e8;border:1.5px solid var(--gold)}
+.cta .btn.off{opacity:.55}
+.aviso{margin:16px 0 0;font-size:15px;color:var(--wine2);border-left:3px solid var(--gold);padding-left:10px}
+.note{font-size:13px;color:var(--soft);margin-top:18px;max-width:70ch}
+</style>
+<section id="result">
+<div class="res"><div class="wrap" id="resHead"></div></div>
+<div class="wrap">
+<div class="calc" id="calc"></div>
+<div class="tabs" id="tabs"></div>
+<div id="guide"></div>
+<section class="cta" id="cta"></section>
+<div class="foot"><button class="btn" id="redo">Refazer o quiz</button></div>
+<p class="note">Este Mapa da Silhueta é individual e foi gerado a partir das suas respostas. Em cada foto, à esquerda o que favorece e à direita o que desfavorece. O resultado é uma orientação de estilo e não substitui a análise individual em consultoria.</p>
+</div>
+</section>
+
+<script>
+{
+const MODO="cliente"; /* "cliente" no produto vendido; "revisao" na versão de avaliação */
+const LINK_COLORACAO="https://lucianarossetto.github.io/comece-aqui/coloracao/?src=mapa-silhueta"; /* página de vendas da coloração pessoal */
+const LINK_EQUIPE="https://wa.me/5511999683011?text=Ol%C3%A1%21%20Fiz%20o%20Mapa%20da%20Silhueta%20e%20quero%20dar%20o%20pr%C3%B3ximo%20passo%20com%20a%20equipe."; /* WhatsApp ou contato da equipe */
+const CHAVE="mapa_silhueta_resultado_v1";
+const REV=MODO==="revisao";
+
+const P={
+ampulheta:{g:"h",nome:"Ampulheta",desc:"Busto e quadril com medidas próximas e cintura bem marcada. É a silhueta de curvas equilibradas.",obj:"Respeitar e revelar a cintura, mantendo o equilíbrio natural entre busto e quadril.",foto:"corpo ampulheta, busto e quadril equilibrados e cintura bem marcada"},
+triangulo:{g:"h",nome:"Triângulo",desc:"Quadril mais largo que ombros e busto, com cintura geralmente definida. Também chamado de corpo pera.",obj:"Levar o olhar e o volume para a parte de cima e suavizar o quadril.",foto:"corpo triângulo (pera), ombros estreitos e quadril mais largo"},
+invertido:{g:"h",nome:"Triângulo invertido",desc:"Ombros e busto mais largos que o quadril, que costuma ser estreito. Silhueta forte na parte de cima.",obj:"Suavizar ombros e busto e criar volume na parte de baixo.",foto:"corpo triângulo invertido, ombros largos e quadril estreito"},
+retangulo:{g:"h",nome:"Retângulo",desc:"Ombros, cintura e quadril com larguras parecidas. Silhueta reta, com pouca definição de cintura.",obj:"Criar a ilusão de cintura e de curvas com recortes, volumes e marcações.",foto:"corpo retângulo, ombros e quadril alinhados, pouca cintura"},
+oval:{g:"h",nome:"Oval",desc:"Volume concentrado na região central, com cintura igual ou maior que busto e quadril. Pernas e braços costumam ser mais finos.",obj:"Criar linhas verticais, alongar o tronco e levar o olhar para o rosto e as pernas.",foto:"corpo oval, volume no abdômen e pernas finas"},
+baixa:{g:"v",nome:"Baixa estatura",desc:"Até 1,60 m. A proporção pede alongamento e peças na escala do corpo.",obj:"Alongar a silhueta e evitar tudo que corta ou pesa.",foto:"baixa estatura, mignon"},
+alta:{g:"v",nome:"Alta estatura",desc:"A partir de 1,70 m. A altura é um trunfo que pede comprimento certo e peças na sua escala.",obj:"Usar a altura a seu favor, com volumes, comprimentos corretos e peças proporcionais.",foto:"alta estatura, cerca de 1,78 m"},
+troncolongo:{g:"v",nome:"Tronco longo",desc:"O tronco ocupa mais espaço que as pernas na sua altura. As pernas parecem mais curtas do que são.",obj:"Subir visualmente a cintura e alongar as pernas.",foto:"tronco longo e pernas curtas"},
+troncocurto:{g:"v",nome:"Tronco curto",desc:"As pernas ocupam mais espaço que o tronco. A cintura fica alta e próxima do busto.",obj:"Dar espaço ao tronco e equilibrar com as pernas longas.",foto:"tronco curto e pernas longas"},
+bracos:{g:"c",nome:"Braços volumosos",desc:"Volume concentrado na parte superior dos braços. Pode aparecer em qualquer estrutura.",obj:"Escolher mangas e decotes que suavizam o braço e levam o olhar para o rosto.",foto:"braços mais volumosos"},
+plus:{g:"c",nome:"Plus size",desc:"A partir do manequim 46. O segredo está em caimento, estrutura de tecido e linhas verticais.",obj:"Vestir no tamanho certo, com tecidos que estruturam e linhas que alongam.",foto:"plus size, curvilínea"}
+};
+const GR={h:"Horizontal",v:"Vertical",c:"Complementar"};
+const MED=[["altura","Altura","Descalça, de costas para a parede, do chão ao alto da cabeça."],["busto","Busto","Na parte mais saliente do busto, com sutiã sem bojo."],["cintura","Cintura","Na parte mais fina do tronco, acima do umbigo, sem encolher a barriga."],["quadril","Quadril","Na parte mais larga do bumbum, com os pés juntos."],["entreperna","Entreperna","Do gancho até o chão, descalça, pela parte de dentro da perna."]];
+const Q=[
+{id:"med",tipo:"med",t:"As suas medidas",h:"Use fita métrica, com roupa íntima ou roupa bem fina, de frente para o espelho. A fita fica paralela ao chão, firme e sem apertar. Sem fita agora? Pode pular: as perguntas também chegam ao resultado."},
+{id:"q1",t:"De frente para o espelho, o que é mais largo?",h:"Compare a linha dos ombros com a parte mais larga do quadril.",o:[["Os ombros são mais largos que o quadril","",{invertido:2}],["O quadril é mais largo que os ombros","",{triangulo:2}],["Ombros e quadril estão alinhados","",{ampulheta:1,retangulo:1,oval:1}]]},
+{id:"q2",t:"Como é a sua cintura?",h:"Observe de frente, com os braços afastados do corpo.",o:[["Bem marcada","Há uma curva clara entre busto e quadril",{ampulheta:2,triangulo:1}],["Pouco marcada","O tronco desce quase reto",{retangulo:2,invertido:1}],["É a parte mais larga do tronco","O volume se concentra na barriga",{oval:3}]]},
+{id:"q3",t:"Quando você ganha peso, onde ele aparece primeiro?",h:"",o:[["Quadril e coxas","",{triangulo:2}],["Busto, costas e braços","",{invertido:2}],["Abdômen","",{oval:2}],["Distribuído por igual","",{ampulheta:1,retangulo:1}]]},
+{id:"q4",t:"Como as calças costumam vestir em você?",h:"Pense numa calça de alfaiataria sem elastano.",o:[["Servem no quadril e sobram na cintura","",{triangulo:1,ampulheta:1}],["Servem bem na cintura e no quadril","",{retangulo:1,invertido:1}],["Apertam na cintura e na barriga","",{oval:2}]]},
+{id:"q5",t:"E os blazers e as camisas?",h:"",o:[["Apertam nos ombros e nas costas","",{invertido:2}],["Sobram nos ombros e apertam no quadril","",{triangulo:2}],["Servem nos ombros e sobram na cintura","",{ampulheta:2}],["Fecham com dificuldade na barriga","",{oval:2}],["Servem retos, sem sobrar nem apertar","",{retangulo:1}]]},
+{id:"q6",t:"Com os braços relaxados ao lado do corpo, onde fica o seu cotovelo?",h:"De lado para o espelho, compare o cotovelo com a parte mais fina da cintura.",o:[["Acima da cintura","",{troncolongo:2}],["Na linha da cintura","",{equilibrado:2}],["Abaixo da cintura","",{troncocurto:2}]]},
+{id:"q7",t:"Como macacões e bodies vestem em você?",h:"",o:[["Ficam curtos no tronco e repuxam no gancho","",{troncolongo:1}],["Servem bem","",{equilibrado:1}],["Sobram tecido no tronco","",{troncocurto:1}]]},
+{id:"q8",t:"Qual é a sua altura?",h:"",o:[["Até 1,60 m","",{}],["Entre 1,61 m e 1,69 m","",{}],["1,70 m ou mais","",{}]]},
+{id:"q9",t:"Os seus braços são volumosos na parte de cima?",h:"Considere a região entre o ombro e o cotovelo.",o:[["Sim","",{}],["Não","",{}]]},
+{id:"q10",t:"Qual é o seu manequim mais comum?",h:"",o:[["Até 44","",{}],["46 ou mais","",{}]]}
+];
+
+function calcular(){
+ const m={};for(const[k]of MED){const v=parseFloat(String(S.m[k]||"").replace(",","."));if(v>0)m[k]=v}
+ const H={ampulheta:0,triangulo:0,invertido:0,retangulo:0,oval:0},V={troncolongo:0,equilibrado:0,troncocurto:0};
+ const linhas=[],vlin=[];
+ Q.forEach(q=>{if(q.o&&S.a[q.id]!==undefined)for(const[k,v]of Object.entries(q.o[S.a[q.id]][2])){if(k in H)H[k]+=v;if(k in V)V[k]+=v}});
+ let pm=null;
+ if(m.busto&&m.cintura&&m.quadril){
+  const b=m.busto,c=m.cintura,q=m.quadril,cq=c/q,cb=c/b,dif=b-q;
+  linhas.push(`Diferença entre busto e quadril: ${Math.abs(dif).toFixed(0)} cm (${dif>5?"busto maior":dif<-5?"quadril maior":"até 5 cm, equilibrados"})`);
+  linhas.push(`Cintura dividida pelo quadril: ${n2(cq)} (até 0,75 indica cintura bem marcada)`);
+  linhas.push(`Cintura dividida pelo busto: ${n2(cb)} (0,90 ou mais nas duas relações indica volume central)`);
+  if(cq>=.9&&cb>=.9)pm="oval";else if(Math.abs(dif)<=5)pm=(q-c>=23||cq<=.75)?"ampulheta":"retangulo";else pm=dif<0?"triangulo":"invertido";
+  H[pm]+=4;linhas.push(`Pelas medidas, a leitura indica ${P[pm].nome.toLowerCase()} (soma 4 pontos)`);
+ }else linhas.push("Sem medidas de busto, cintura e quadril: resultado calculado só pelas respostas de espelho.");
+ let r=null;
+ if(m.entreperna&&m.altura){r=m.entreperna/m.altura;const vk=r>=.47?"troncocurto":r<=.44?"troncolongo":"equilibrado";V[vk]+=3;
+  vlin.push(`Entreperna dividida pela altura: ${n2(r)} (até 0,44 tronco longo; de 0,45 a 0,46 equilibrado; 0,47 ou mais tronco curto)`)}
+ else vlin.push("Sem entreperna e altura: proporção calculada pelas respostas do cotovelo e dos macacões.");
+ const main=Object.keys(H).sort((x,y)=>H[y]-H[x])[0];
+ const vmax=Math.max(...Object.values(V));const prop=vmax===0?"equilibrado":Object.keys(V).sort((x,y)=>V[y]-V[x])[0];
+ let est="media";if(m.altura){est=m.altura<=160?"baixa":m.altura>=170?"alta":"media"}else if(S.a.q8!==undefined)est=["baixa","media","alta"][S.a.q8];
+ vlin.push(m.altura?`Altura: ${m.altura} cm`:"Altura informada na pergunta de estatura.");
+ const comp=[];if(S.a.q9===0)comp.push("bracos");if(S.a.q10===1)comp.push("plus");
+ return{H,V,main,prop,est,comp,linhas,vlin};
+}
+
+function fotoPrompt(k,t){return `Fotografia editorial de moda de alto padrão, dois painéis lado a lado, fundo creme de estúdio, luz suave. A MESMA mulher brasileira bonita e elegante, ${P[k].foto}, corpo inteiro, mesma pose nos dois painéis. ESQUERDA (favorece): ${t.sim.toLowerCase()}. DIREITA (desfavorece): ${t.nao.toLowerCase()}. Fotografia realista de campanha, sem texto, sem logotipos, sem ilustração.`}
+
+let T={},FOTOS={},S={i:0,a:{},m:{},done:false,tab:null},R=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n2=x=>x.toFixed(2).replace(".",",");
+const ler=()=>{try{return JSON.parse(localStorage.getItem(CHAVE)||"null")}catch(e){return null}};
+const gravar=v=>{try{localStorage.setItem(CHAVE,JSON.stringify(v))}catch(e){}};
+
+function draw(){
+ const q=Q[S.i];$("prog").style.width=(S.i/Q.length*100)+"%";$("cnt").textContent=`Etapa ${S.i+1} de ${Q.length}`;
+ $("back").disabled=S.i===0;
+ const ultima=S.i===Q.length-1;
+ if(q.tipo==="med"){
+  $("stepBox").innerHTML=`<h2>${q.t}</h2><p class="hint">${q.h}</p><div class="meas">${MED.map(([k,l,d])=>`<label class="m" for="m_${k}"><b>${l} (cm)</b><p>${d}</p><input id="m_${k}" type="number" inputmode="decimal" min="0" value="${esc(S.m[k]||"")}"></label>`).join("")}</div>${REV?`<button class="demo" id="demo">Ver um resultado de exemplo</button>`:""}`;
+  MED.forEach(([k])=>$("m_"+k).addEventListener("input",e=>{S.m[k]=e.target.value;$("next").textContent=MED.some(([k])=>S.m[k])?"Continuar":"Pular medidas"}));
+  if(REV)$("demo").onclick=()=>{S.m={altura:"158",busto:"90",cintura:"71",quadril:"104",entreperna:"69"};S.a={q1:1,q2:0,q3:0,q4:0,q5:1,q6:0,q7:0,q8:0,q9:1,q10:0};finalizar()};
+  $("next").textContent=MED.some(([k])=>S.m[k])?"Continuar":"Pular medidas";$("next").disabled=false;
+ }else{
+  $("stepBox").innerHTML=`<h2>${q.t}</h2>${q.h?`<p class="hint">${q.h}</p>`:""}<div class="opts">${q.o.map((o,j)=>`<button class="opt${S.a[q.id]===j?" sel":""}" data-j="${j}">${o[0]}${o[1]?`<small>${o[1]}</small>`:""}</button>`).join("")}</div>${ultima&&!REV?`<p class="aviso">Confira suas respostas antes de continuar. Ao abrir o resultado, o seu Mapa da Silhueta fica registrado e o questionário é encerrado.</p>`:""}`;
+  $("stepBox").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.a[q.id]=+b.dataset.j;draw();if(!ultima)setTimeout(()=>go(1),200)});
+  $("next").textContent=ultima?"Ver meu resultado":"Continuar";$("next").disabled=S.a[q.id]===undefined;
+ }
+}
+function go(d){
+ if(d>0&&S.i===Q.length-1){finalizar();return}
+ S.i=Math.max(0,Math.min(Q.length-1,S.i+d));draw();$("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function finalizar(){
+ S.done=true;S.tab=null;
+ if(!REV)gravar({a:S.a,m:S.m,em:new Date().toLocaleDateString("pt-BR")});
+ show();window.scrollTo(0,0);
+}
+
+async function carregar(ks){
+ await Promise.all(ks.filter(k=>!T[k]).map(k=>abrir(`data/${k}.json`).then(b=>JSON.parse(new TextDecoder().decode(b))).then(j=>{T[k]=j})));
+}
+
+function guide(k){
+ const p=P[k],fs=FOTOS[k]||[];
+ return `<div class="ghead"><small>Leitura ${GR[p.g].toLowerCase()}</small><h3>${p.nome}: 30 escolhas</h3><p>${p.obj}</p><div class="pdf"><button class="btn" id="bpdf" data-k="${k}">Baixar o meu PDF: ${p.nome}</button><span>As 30 escolhas para guardar no celular ou imprimir. O seu resultado fica salvo apenas neste aparelho, por isso baixe o PDF de cada leitura sua.</span></div></div><div class="tips">${T[k].map((t,i)=>{
+  const n=i+1,tem=fs.includes(n);
+  const ph=tem?`<div class="ph"><img data-f="img/${k}${n}.jpg" width="1050" height="1050" alt="${esc(t.peca)}: à esquerda ${esc(t.sim)}, à direita ${esc(t.nao)}" loading="lazy"><div class="lbl"><b class="y">Favorece</b><b class="n">Desfavorece</b></div></div>`
+   :`<div class="ph"><div class="empty"><strong>Foto em produção</strong>${REV?`Mesma mulher, mesma pose: favorece à esquerda, desfavorece à direita.<br><button class="copy" data-k="${k}" data-i="${i}">Copiar roteiro da foto</button>`:"A comparação em foto desta escolha será incluída em breve."}</div></div>`;
+  return `<article class="tip"><h4><span>Escolha ${n}</span>${esc(t.peca)}</h4>${ph}<div class="cmp"><div class="y"><b>Favorece</b>${esc(t.sim)}<em>${esc(t.simPq)}</em></div><div class="n"><b>Desfavorece</b>${esc(t.nao)}<em>${esc(t.naoPq)}</em></div></div></article>`}).join("")}</div>`;
+}
+
+function cta(){
+ const b=(href,txt,cls)=>href?`<a class="btn ${cls}" href="${esc(href)}">${txt}</a>`:`<span class="btn ${cls} off">${txt}${REV?" (link a definir)":""}</span>`;
+ return `<h3>O próximo passo da sua imagem</h3><p>Agora você sabe quais formas valorizam o seu corpo. A coloração pessoal revela quais cores iluminam o seu rosto, e as duas análises juntas formam a base de um armário que trabalha a seu favor.</p><div class="ctas">${b(LINK_COLORACAO,"Conhecer a coloração pessoal","")}${b(LINK_EQUIPE,"Falar com a equipe","ghost2")}</div>`;
+}
+
+async function show(){
+ $("quiz").style.display="none";$("result").style.display="block";
+ const r=calcular();const p=P[r.main];
+ const vert=[];if(r.est==="baixa"||r.est==="alta")vert.push(r.est);if(r.prop!=="equilibrado")vert.push(r.prop);
+ const mine=[r.main,...vert,...r.comp];
+ const estN={baixa:"Baixa estatura",media:"Estatura média",alta:"Alta estatura"}[r.est];
+ const propN={troncolongo:"Tronco longo",troncocurto:"Tronco curto",equilibrado:"Tronco e pernas equilibrados"}[r.prop];
+ const salvo=ler();
+ $("resHead").innerHTML=`<div class="k">Seu Mapa da Silhueta${!REV&&salvo?.em?` · registrado em ${esc(salvo.em)}`:""}</div><h2>${p.nome}</h2><p>${p.desc}</p><p class="obj">Seu objetivo: ${p.obj.charAt(0).toLowerCase()+p.obj.slice(1)}</p><div class="axes"><div class="ax"><small>Leitura vertical: estatura</small><b>${estN}</b></div><div class="ax"><small>Leitura vertical: proporção</small><b>${propN}</b></div>${r.comp.map(c=>`<div class="ax"><small>Complementar</small><b>${P[c].nome}</b></div>`).join("")}</div>`;
+ const mx=Math.max(1,...Object.values(r.H));
+ $("calc").innerHTML=`<h3>Como chegamos ao seu resultado</h3><h4>Leitura horizontal</h4><ul>${r.linhas.map(l=>`<li>${l}</li>`).join("")}</ul><h4>Pontuação por estrutura</h4>${Object.entries(r.H).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row${k===r.main?" top":""}"><span>${P[k].nome}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span>${v}</span></div>`).join("")}<h4>Leitura vertical</h4><ul>${r.vlin.map(l=>`<li>${l}</li>`).join("")}<li>Pontos de proporção: tronco longo ${r.V.troncolongo}, equilibrado ${r.V.equilibrado}, tronco curto ${r.V.troncocurto}</li></ul>`;
+ if(!S.tab)S.tab=r.main;
+ let html=`<em>Seu resultado</em>`+mine.map(k=>`<button class="tab mine${S.tab===k?" on":""}" data-k="${k}">${P[k].nome}</button>`).join("");
+ if(REV)for(const g of["h","v","c"]){const ks=Object.keys(P).filter(k=>P[k].g===g&&!mine.includes(k));if(ks.length)html+=`<em>${GR[g]}</em>`+ks.map(k=>`<button class="tab${S.tab===k?" on":""}" data-k="${k}">${P[k].nome}</button>`).join("")}
+ $("tabs").innerHTML=html;
+ $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{S.tab=b.dataset.k;show();$("tabs").scrollIntoView({behavior:"smooth",block:"start"})});
+ $("cta").innerHTML=cta();
+ $("redo").style.display=REV?"":"none";
+ $("guide").textContent="Carregando as suas escolhas...";
+ try{await carregar([S.tab])}catch(e){$("guide").textContent="Não foi possível carregar as escolhas. Recarregue a página.";return}
+ $("guide").innerHTML=guide(S.tab);
+ const ob=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ob.unobserve(e.target);const i=e.target;abrir(i.dataset.f).then(b=>{i.src=URL.createObjectURL(new Blob([b],{type:"image/jpeg"}))}).catch(()=>{i.alt="A foto não carregou. Recarregue a página."})}),{rootMargin:"900px"});
+ $("guide").querySelectorAll("img[data-f]").forEach(i=>ob.observe(i));
+ $("bpdf").onclick=async e=>{const b=e.currentTarget,t=b.textContent,k=b.dataset.k;b.disabled=true;b.textContent="Preparando o seu PDF...";try{const u=URL.createObjectURL(new Blob([await abrir(`pdf/${k}.pdf`)],{type:"application/pdf"})),a=document.createElement("a");a.href=u;a.download=`Mapa da Silhueta ${P[k].nome}.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent=t}catch(x){b.textContent="Não foi possível baixar. Tente de novo"}b.disabled=false};
+ $("guide").querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(fotoPrompt(b.dataset.k,T[b.dataset.k][+b.dataset.i]));b.textContent="Roteiro copiado"}catch(e){b.textContent="Não foi possível copiar"}});
+}
+
+$("next").onclick=()=>go(1);$("back").onclick=()=>go(-1);
+$("redo").onclick=()=>{S={i:0,a:{},m:S.m,done:false,tab:null};$("result").style.display="none";$("quiz").style.display="block";draw();window.scrollTo(0,0)};
+
+function start(d){
+ if(d&&d.S)S=d.S;
+ abrir("fotos.json").then(b=>JSON.parse(new TextDecoder().decode(b))).then(j=>{FOTOS=j;if(S.done)show()}).catch(()=>{});
+ const salvo=REV?null:ler();
+ if(salvo){S.a=salvo.a;S.m=salvo.m;S.done=true}
+ if(S.done)show();else draw();
+}
+const SAL="914fa3e7fb90f969f50b8529b58b21f8",ITER=600000,CA="mapa_silhueta_acesso";let CH=null;
+async function abrir(f){const r=await fetch(f+".bin");if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12),additionalData:new TextEncoder().encode(f)},CH,b.slice(12))}
+async function entrar(c){c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,"");const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]);
+ CH=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",iterations:ITER,salt:Uint8Array.from(SAL.match(/../g),x=>parseInt(x,16))},m,{name:"AES-GCM",length:256},false,["decrypt"]);
+ await abrir("ok");try{localStorage.setItem(CA,c)}catch(e){}$("acesso").remove();start({})}
+(async()=>{$("quiz").style.display="none";let c=decodeURIComponent(location.hash.slice(1));if(c)history.replaceState(null,"",location.pathname);if(!c)try{c=localStorage.getItem(CA)||""}catch(e){}
+ const f=$("acesso");if(c){$("amsg").textContent="Abrindo o seu Mapa...";try{$("quiz").style.display="";await entrar(c);return}catch(e){$("quiz").style.display="none";$("amsg").textContent=""}}
+ f.onsubmit=async e=>{e.preventDefault();$("abtn").disabled=true;$("amsg").textContent="Conferindo...";try{$("quiz").style.display="";await entrar($("acod").value)}catch(x){$("quiz").style.display="none";$("abtn").disabled=false;$("amsg").textContent="Código não reconhecido. Confira e tente de novo, ou fale com a equipe no WhatsApp (11) 99968-3011."}}})();
+}
+</script>
+</body>
+</html>
