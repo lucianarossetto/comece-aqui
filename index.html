@@ -67,7 +67,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="card hi" id="grupo" style="text-align:left">
 <span class="tag">GRUPO NO WHATSAPP</span>
 <h3>Estilo é <em>Método</em></h3>
-<p>Orientações de imagem e estilo, e os avisos dos próximos encontros, direto no seu WhatsApp.</p>
+<p id="gp">Orientações de imagem e estilo, e os avisos dos próximos encontros, direto no seu WhatsApp.</p>
 <a class="btn" href="https://chat.whatsapp.com/H4HW6L2xbTz01ZMVg0ZFBP">Entrar no grupo</a>
 </div>
 <div class="card hi" style="text-align:left">
@@ -119,7 +119,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 <script>
 (function(){var s=new URLSearchParams(location.search).get('src')||'';
-var MAPA_ABERTO=false,n=Date.now();if(MAPA_ABERTO&&n>=Date.parse('2027-01-01T11:00:00-03:00')){document.getElementById('mapa').hidden=false;document.getElementById('mapa-bt').textContent='Quero o meu Mapa · R$ '+(n<Date.parse('2027-01-07T00:00:00-03:00')?29:47);}
+if(Date.now()>=Date.parse('2027-01-01T12:00:00-03:00')&&Date.now()<Date.parse('2027-01-07T18:30:00-03:00'))document.getElementById('gp').textContent='Quinta-feira, 7 de janeiro, às 18h: aula ao vivo sobre estrutura corporal. O link da sala sai no grupo.';
+var MAPA_ABERTO=false,n=Date.now();if(MAPA_ABERTO&&n>=Date.parse('2027-01-08T11:00:00-03:00')){document.getElementById('mapa').hidden=false;document.getElementById('mapa-bt').textContent='Quero o meu Mapa · R$ '+(n<Date.parse('2027-01-13T00:00:00-03:00')?29:47);}
 document.querySelectorAll('[data-go]').forEach(function(a){a.href=a.getAttribute('data-go')+(s?'?src='+encodeURIComponent(s):'');});})();
 </script>
 </body></html>
