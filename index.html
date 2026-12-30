@@ -58,6 +58,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body>
 <div class="app center">
 <header class="lr"><div class="ph"><img src="lr/sorriso.jpg" alt="Luciana Rossetto, consultora de imagem" width="1100" height="1244"></div><div class="tx"><div class="nome">Luciana Rossetto</div><h1>Elegância não é sorte, <em>é método</em>.</h1><div class="rule"></div><p class="sub">Escolha por onde você quer começar.</p></div></header>
+<div class="card hi" id="mapa" hidden style="text-align:left">
+<span class="tag">MAPA DA SILHUETA</span>
+<h3>Descubra a sua <em>estrutura corporal</em></h3>
+<p>Você mede, responde a dez perguntas e vê 30 escolhas em fotos: o que favorece, o que desfavorece e o porquê.</p>
+<a class="btn" data-go="mapa-da-silhueta/" id="mapa-bt">Quero o meu Mapa</a>
+</div>
+<div class="card hi" id="grupo" style="text-align:left">
+<span class="tag">GRUPO NO WHATSAPP</span>
+<h3>Estilo é <em>Método</em></h3>
+<p>Orientações de imagem e estilo, e os avisos dos próximos encontros, direto no seu WhatsApp.</p>
+<a class="btn" href="https://chat.whatsapp.com/H4HW6L2xbTz01ZMVg0ZFBP">Entrar no grupo</a>
+</div>
 <div class="card hi" style="text-align:left">
 <span class="tag">PRIMEIRO PASSO</span>
 <h3>Descubra qual atendimento <em>combina com você</em></h3>
@@ -107,6 +119,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 <script>
 (function(){var s=new URLSearchParams(location.search).get('src')||'';
+var MAPA_ABERTO=false,n=Date.now();if(MAPA_ABERTO&&n>=Date.parse('2027-01-01T11:00:00-03:00')){document.getElementById('mapa').hidden=false;document.getElementById('mapa-bt').textContent='Quero o meu Mapa · R$ '+(n<Date.parse('2027-01-07T00:00:00-03:00')?29:47);}
 document.querySelectorAll('[data-go]').forEach(function(a){a.href=a.getAttribute('data-go')+(s?'?src='+encodeURIComponent(s):'');});})();
 </script>
 </body></html>
