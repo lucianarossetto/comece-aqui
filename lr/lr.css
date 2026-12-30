@@ -1,0 +1,44 @@
+/* Identidade Luciana Rossetto: vinho, creme, dourado, Cormorant + Jost */
+:root{--vinho:#6D0634;--dour:#8A6420;--ouro:#E6C98F;--creme:#FBF5EC;--bege:#F1E6D6}
+html,body{background:var(--creme);font-family:Jost,system-ui,sans-serif}
+body{overflow-x:clip;font-size:17px}
+.app{max-width:640px;padding-top:0}
+h1,h2,.card h3,.price{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;text-wrap:balance}
+h1 em,h2 em,.card h3 em{font-style:normal;color:#9A1C4F}
+h2,.sec h2{font-size:32px;line-height:1.08}.card h3{font-size:28px;line-height:1.08}
+p{font-size:17px}.card p,.how li,details p,.opt{font-size:16.5px}
+.price{font-size:54px;line-height:1;font-variant-numeric:lining-nums}
+.quote p{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:23px;line-height:1.25}
+.tag{letter-spacing:.12em;font-size:13px;font-weight:500}
+.btn{min-height:56px;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1.25;font-weight:500}
+.btn:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid #b8863a;outline-offset:3px}
+.small{font-size:15px}.foot{font-size:14px;color:#6d5a5c}
+/* topo com foto */
+.lr{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:var(--vinho);color:#FBF5EC;text-align:left;margin-bottom:30px;overflow:hidden}
+.lr .ph{height:340px;position:relative}
+.lr .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.lr .ph:after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(#6d063400,#6d0634)}
+.lr .tx{position:relative;padding:4px 24px 34px}
+.lr .nome{font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:15px;color:var(--ouro)}
+.lr .tag{color:#f3dfd0;margin:6px 0 0;display:block;letter-spacing:.06em;text-transform:none;font-size:15.5px;font-weight:400}
+.lr h1{color:#FBF5EC;font-size:clamp(36px,10vw,44px);line-height:1.03;margin-top:12px}
+.lr h1 em{color:var(--ouro)}
+.lr .rule{background:#c9a25f;margin:18px 0}
+.lr .sub{color:#f6e6dc;margin:0}
+.lr .btn{background:var(--ouro);color:#33101c}
+/* etapas dos formulários */
+.topo{display:flex;align-items:center;gap:12px;width:100vw;margin:0 0 22px calc(50% - 50vw);padding:12px max(22px,calc(50vw - 298px));background:var(--vinho);color:var(--ouro);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.topo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ouro)}
+/* assinatura */
+.assina{display:flex;gap:16px;align-items:center;border-top:1px solid #e3d3bd;margin-top:32px;padding-top:24px;text-align:left}
+.assina img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.assina b{display:block;font:600 25px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--vinho)}
+.assina span{font-size:16px;color:#5a4a4f}
+@media(min-width:860px){
+.lr{display:grid;grid-template-columns:minmax(max(24px,calc(50vw - 540px)),1fr) minmax(0,580px) minmax(0,500px) minmax(0,calc(50vw - 540px))}
+.lr .ph{grid-column:3/5;grid-row:1;height:auto;min-height:460px}
+.lr .ph img{position:absolute;inset:0;object-position:50% 14%}
+.lr .ph:after{inset:0 auto 0 0;width:150px;height:auto;background:linear-gradient(90deg,#6d0634,#6d063400)}
+.lr .tx{grid-column:2;grid-row:1;align-self:center;padding:48px 34px 48px 0}
+.lr h1{font-size:50px}.lr .btn{width:auto;display:inline-flex;padding:14px 32px}
+}

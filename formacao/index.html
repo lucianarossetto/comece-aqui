@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quero trabalhar com imagem | Luciana Rossetto</title>
 <meta name="description" content="Curso livre de formação em consultoria de imagem, com acompanhamento individual.">
-<meta property="og:title" content="Quero trabalhar com imagem | Luciana Rossetto">
+<meta property="og:image" content="https://lucianarossetto.github.io/comece-aqui/lr/mao.jpg"><meta property="og:title" content="Quero trabalhar com imagem | Luciana Rossetto">
 <meta property="og:description" content="Curso livre de formação em consultoria de imagem, com acompanhamento individual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--vinho:#6E0734;--vinho2:#8A1B49;--dour:#B49557;--creme:#FAF7F2;--bege:#EDE2D6;--graf:#2B2426}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +49,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--vinho)}
 .sum{width:100%;border-collapse:collapse;margin-top:10px}
 .sum td{padding:9px 4px;border-bottom:1px solid #eee2d6;font-size:14.5px;vertical-align:top}.sum td:first-child{color:#6b5a60;width:42%}.sum td:last-child{font-weight:600;color:var(--vinho)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45;color:#5a4a4f;cursor:pointer}.chk input{margin-top:3px;width:20px;height:20px;accent-color:var(--vinho);flex:none}.how{margin:6px 0 0 18px;font-size:15px;line-height:1.5;color:#5a4a4f}.how li{margin-top:8px}
-</style>
+</style><link rel="stylesheet" href="../lr/lr.css">
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1229032202710690');fbq('track','PageView');
@@ -88,9 +88,9 @@ function sendAll(){var form=(location.pathname.split('/').filter(Boolean).pop()|
  try{var tel=CFG.steps.filter(function(s){return s.t=='tel'})[0];if(tel){var c={};c['Formulário']=form;c['Nome']=A.nome||'';c['WhatsApp']=A[tel.k]||'';c['Consentimento']='Sim, '+(A.ok||'');c['Interesse']=S().filter(function(s){return (CFG.int||[]).indexOf(s.k)>=0}).map(val).filter(Boolean).join(' | ');c['Cidade']=A.cidade||'';post('contatos',c)}}catch(e){}}
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function head(){return '<div class="brand">LUCIANA ROSSETTO</div>'}
+function head(){return '<div class="topo"><img src="../lr/avatar.jpg" alt="">Luciana Rossetto</div>'}
 function intro(){
- app.innerHTML=head()+'<h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p>'+howHtml()+'<button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><p class="small" style="text-align:center;font-size:11px;color:#9a8a8f">Este site usa cookies de medição da Meta para entender as visitas e melhorar os anúncios.</p><div class="foot">@lucianarossetto_</div>';
+ app.innerHTML='<header class="lr"><div class="ph"><img src="../lr/serena.jpg" alt="Luciana Rossetto, consultora de imagem" width="1100" height="1244"></div><div class="tx"><div class="nome">Luciana Rossetto</div><h1>'+CFG.h1+'</h1><div class="rule"></div><p class="sub">'+CFG.intro+'</p></div></header>'+howHtml()+'<button class="btn" id="go">Começar</button><p class="small" style="text-align:center">'+CFG.time+'</p><p class="small" style="text-align:center">Ao continuar, você concorda que a equipe da Luciana Rossetto guarde as suas respostas para entrar em contato e indicar o melhor atendimento.</p><p class="small" style="text-align:center;font-size:11px;color:#9a8a8f">Este site usa cookies de medição da Meta para entender as visitas e melhorar os anúncios.</p><div class="foot">@lucianarossetto_</div>';
  document.getElementById('go').onclick=function(){i=0;step()};
 }
 function step(){
